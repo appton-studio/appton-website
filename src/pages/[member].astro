@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import Footer from "@/components/Footer.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { members, type Member } from "@/data/members";
+import { neura } from "@/data/neura";
+import { memberSchema } from "@/data/schema";
+import { site } from "@/data/site";
+import Layout from "@/layouts/Layout.astro";
+
+export const getStaticPaths = () =>
+  members.map((member) => ({ params: { member: member.slug }, props: { member } }));
+
+const { member } = Astro.props as { member: Member };
+const partner = members.find(({ slug }) => slug !== member.slug)!;
+---
+
+<Layout
+  title={`${member.name} - ${member.title} of ${site.name}`}
+  description={`${member.name} is ${member.title} of ${site.name}, the app studio behind ${neura.name}, a dream journal you talk to each morning.`}
+  schema={await memberSchema(member)}
+>
+  <div class="flex min-h-svh flex-col">
+    <PageHeader />
+    <main
+      class="grid grow items-center gap-12 px-gutter py-14 lg:grid-cols-[1.25fr_1fr] lg:gap-20 lg:py-20"
+    >
+      <div>
+        <h1
+          class="text-[clamp(2.25rem,12.4vw,6rem)] leading-[0.98] font-semibold tracking-[-0.04em] lg:text-[clamp(3.75rem,6.4vw,9rem)]"
+        >
+          {/* A name never breaks at its hyphen. */}
+          {member.name.split(" ").map((word) => <><span class="whitespace-nowrap">{word}</span>{" "}</>)}
+        </h1>
+        <p class="mt-6 text-xl font-medium md:text-2xl">{`${member.title} of ${site.name}`}</p>
+        <p class="mt-6 max-w-[34rem] leading-relaxed text-pretty text-neutral-400 md:text-lg">
+          {`${member.name} co-founded ${site.name} with `}<a
+            href={`/${partner.slug}`}
+            class="text-link text-white">{partner.name}</a
+          >{`. Together they make `}<a href="/#neura" class="text-link text-white"
+            >{neura.name}</a
+          >{`, a dream journal you talk to each morning.`}
+        </p>
+        <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-lg font-semibold">
+          <a
+            href={member.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${member.name} on LinkedIn`}
+            class="text-link py-1">LinkedIn</a
+          >
+          <a href={`mailto:${site.email}`} class="text-link py-1">{site.email}</a>
+        </div>
+      </div>
+      <Image
+        src={member.photo}
+        alt={`${member.name}, ${member.title} of ${site.name}`}
+        widths={[400, 640, 800, 1000]}
+        sizes="(min-width: 64rem) 38vw, 90vw"
+        priority
+        class="order-first aspect-square w-full max-w-md rounded-[22%] object-cover lg:order-none lg:max-w-none"
+      />
+    </main>
+    <Footer />
+  </div>
+</Layout>

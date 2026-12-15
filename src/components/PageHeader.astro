@@ -1,0 +1,22 @@
+---
+import { Image } from "astro:assets";
+import logo from "@/assets/logo.png";
+import { site } from "@/data/site";
+---
+
+<header class="px-gutter pt-6 md:pt-8">
+  <nav class="grid grid-cols-[1fr_auto_1fr] items-center font-medium" aria-label="Main">
+    <a href="/#neura" class="justify-self-start py-2 underline-offset-4 hover:underline">Our App</a>
+    <a href="/">
+      <Image
+        src={logo}
+        alt={`${site.name} home`}
+        width={34}
+        height={56}
+        densities={[1, 2, 3]}
+        loading="eager"
+      />
+    </a>
+    <a href="/#contact" class="justify-self-end py-2 underline-offset-4 hover:underline">Contact</a>
+  </nav>
+</header>

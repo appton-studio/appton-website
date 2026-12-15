@@ -1,0 +1,58 @@
+---
+import { Font } from "astro:assets";
+import { site } from "@/data/site";
+import "@/styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Structured data for search engines, from src/data/schema.ts. */
+  schema?: object;
+  /** Keeps the page out of search engines. */
+  noindex?: boolean;
+}
+
+const { title = site.title, description = site.description, schema, noindex = false } = Astro.props;
+
+// The public address: "/" for index.html, "/ben-kaltenbaek" for ben-kaltenbaek.html.
+const url = new URL(Astro.url.pathname.replace(/(\/index)?(\.html)?$/, "") || "/", Astro.site);
+const ogImage = new URL("/og.jpg", Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex" : "max-image-preview:large"} />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    {!noindex && <link rel="canonical" href={url} />}
+
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/logo_appton.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0C0C0C" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Appton logo over a concrete arch and trees" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <Font cssVariable="--font-poppins" preload={[{ weight: 400 }, { weight: 700 }]} />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

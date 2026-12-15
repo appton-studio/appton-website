@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import logo from "@/assets/logo.png";
+import { members } from "@/data/members";
+import { neura } from "@/data/neura";
+import { site } from "@/data/site";
+
+const { street, city, region, postalCode } = site.address;
+---
+
+<footer
+  class="mx-gutter flex flex-col gap-10 border-t border-white/15 py-12 md:flex-row md:items-center md:justify-between"
+>
+  <div class="flex items-center gap-5">
+    <Image src={logo} alt="" width={34} height={56} densities={[1, 2, 3]} />
+    <address class="text-sm leading-relaxed text-neutral-400 not-italic">
+      <strong class="block text-base font-semibold text-white">{site.legalName}</strong>
+      {street}<br />
+      {`${city}, ${region} ${postalCode}`}
+    </address>
+  </div>
+
+  <nav class="flex flex-wrap gap-x-8 gap-y-2 font-medium" aria-label="Footer">
+    <a
+      href={neura.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="py-1 underline-offset-4 hover:underline"
+    >
+      {neura.name}
+    </a>
+    {
+      members.map((member) => (
+        <a href={`/${member.slug}`} class="py-1 underline-offset-4 hover:underline">
+          {member.name}
+        </a>
+      ))
+    }
+    <a href="/#contact" class="py-1 underline-offset-4 hover:underline">Contact</a>
+  </nav>
+</footer>

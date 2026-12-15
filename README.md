@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Appton website
 
-## Getting Started
+The landing page for [appton.io](https://appton.io), built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com). It builds to a fully static site.
 
-First, run the development server:
+## Commands
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Requires Node 22.23.4 or later.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command           | Action                                        |
+| ----------------- | --------------------------------------------- |
+| `npm install`     | Install dependencies                          |
+| `npm run dev`     | Start the dev server at `localhost:4321`      |
+| `npm run check`   | Type-check the project                        |
+| `npm run build`   | Type-check, then build the site to `./dist/`  |
+| `npm run preview` | Preview the production build locally          |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Neura:** texts, store links and features in `src/data/neura.ts`, with the icon, screens, clouds and video in `src/assets/neura/`. The texts follow the store listing in the `neura` repo (`app/ios/fastlane/metadata/en-US/` and `app/store/captions.json`) and the images come from `neura-website`, so update them here when those change. Both store buttons open the smart link, `get.neuradecode.com`.
+- **Team:** `src/data/members.ts`, with photos in `src/assets/team/`. Each member gets a page at `/<slug>`, so that a search for their name can find Appton.
+- **Company details, tagline, search description and email:** `src/data/site.ts`.
+- **Structured data for search engines:** `src/data/schema.ts`. It reads the files above.
 
-## Learn More
+Images in `src/assets/` are resized and converted to WebP at build time, so add them at full size. Files in `public/` are served as they are.
 
-To learn more about Next.js, take a look at the following resources:
+## The hero arch
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The Neura icon rides along the concrete arch in `src/assets/background.png`. Its path is a circle measured on that photo, set in the `.arm` styles in `src/components/Hero.astro`. If you change the photo, update those values.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Railway deploys every push to `main`. `railway.json` picks the Railpack builder, which runs `npm run build` and serves `dist/` with the `Caddyfile`, as for neuradecode.com. There is no start command. Railway only switches to a new version once `/health` answers.

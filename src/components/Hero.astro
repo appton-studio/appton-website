@@ -1,0 +1,185 @@
+---
+import { Image } from "astro:assets";
+import background from "@/assets/background.png";
+import logo from "@/assets/logo.png";
+import icon from "@/assets/neura/icon.png";
+import { neura } from "@/data/neura";
+import { site } from "@/data/site";
+---
+
+<section class="hero relative isolate flex h-svh min-h-[22rem] flex-col justify-between overflow-clip">
+  <div class="frame -z-20">
+    <Image
+      src={background}
+      alt=""
+      widths={[640, 960, 1280, 1600, 2048]}
+      sizes="max(100vw, 100vh)"
+      quality={75}
+      priority
+      class="size-full"
+    />
+  </div>
+  <div class="shade absolute inset-0 -z-10"></div>
+
+  <header class="px-gutter pt-6 md:pt-8">
+    <nav class="grid grid-cols-[1fr_auto_1fr] items-center font-medium" aria-label="Main">
+      <a href="#neura" class="justify-self-start py-2 underline-offset-4 hover:underline">Our App</a>
+      <Image
+        src={logo}
+        alt={site.name}
+        width={34}
+        height={56}
+        densities={[1, 2, 3]}
+        loading="eager"
+      />
+      <a href="#contact" class="justify-self-end py-2 underline-offset-4 hover:underline">Contact</a>
+    </nav>
+  </header>
+
+  <h1 class="px-gutter pb-[clamp(1.5rem,5svh,3.5rem)] font-semibold">
+    <span class="block max-w-[9.2em]">{site.tagline}</span>
+  </h1>
+
+  <div class="frame pointer-events-none">
+    <div class="arm">
+      <div class="ride">
+        <a href="#neura" aria-label={`See ${neura.name}`} class="icon pointer-events-auto">
+          <Image
+            src={icon}
+            alt=""
+            width={200}
+            height={200}
+            densities={[1, 2, 3]}
+            loading="eager"
+            class="size-full rounded-[22%]"
+          />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    container-type: size;
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 9.6vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  /* Light where the arch is, dark behind the title and the links. */
+  .shade {
+    background:
+      linear-gradient(to bottom, rgb(12 12 12 / 0.6), transparent 22%),
+      linear-gradient(to top, rgb(12 12 12 / 0.94), rgb(12 12 12 / 0.55) 38%, transparent 66%);
+  }
+
+  /*
+   * A square that covers the hero exactly as the square photo does. Anything
+   * placed inside it in percentages stays locked to the photo.
+   */
+  .frame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100cqw, 100cqh);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+
+  /*
+   * The concrete ledge follows a circle, measured on the photo. The arm goes
+   * from the centre of that circle to the ledge, with the icon at its end, so
+   * rotating the arm moves the icon along the arch.
+   */
+  .arm {
+    --angle: -40deg;
+
+    position: absolute;
+    top: 150.28%;
+    left: -86.48%;
+    width: 173.96%;
+    height: 0;
+    transform-origin: 0 0;
+    transform: rotate(var(--angle));
+  }
+
+  .ride {
+    transform-origin: 0 0;
+  }
+
+  .icon {
+    --upright: calc(-1 * var(--angle) + 7deg);
+
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: max(5.5rem, 10cqmax);
+    aspect-ratio: 1;
+    translate: 50% -50%;
+    rotate: var(--upright);
+    border-radius: 22%;
+    box-shadow:
+      0 0.2rem 0.4rem rgb(0 0 0 / 0.35),
+      0 1.4rem 2.2rem -0.4rem rgb(0 0 0 / 0.65);
+    transition: scale 0.3s var(--ease-settle);
+  }
+
+  .icon:hover {
+    scale: 1.1;
+  }
+
+  @media (orientation: landscape) {
+    h1 {
+      font-size: clamp(2rem, min(6.1vw, 11.5svh), 8rem);
+      line-height: 1;
+    }
+
+    .shade {
+      background:
+        linear-gradient(to bottom, rgb(12 12 12 / 0.55), transparent 20%),
+        linear-gradient(to top right, rgb(12 12 12 / 0.92), rgb(12 12 12 / 0.45) 38%, transparent 62%);
+    }
+
+    .arm {
+      --angle: -37deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Roll in from the top of the arch, then keep swaying slightly. */
+    .ride {
+      animation:
+        ride-in 1.9s var(--ease-settle) 0.15s backwards,
+        sway 11s ease-in-out 2.05s infinite;
+    }
+
+    .icon {
+      animation: roll-in 1.9s var(--ease-settle) 0.15s backwards;
+    }
+  }
+
+  @keyframes ride-in {
+    from {
+      transform: rotate(-32deg);
+    }
+  }
+
+  @keyframes roll-in {
+    from {
+      transform: rotate(-200deg);
+    }
+  }
+
+  @keyframes sway {
+    25% {
+      transform: rotate(0.9deg);
+    }
+    75% {
+      transform: rotate(-0.9deg);
+    }
+  }
+</style>
