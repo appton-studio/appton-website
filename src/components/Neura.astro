@@ -1,0 +1,318 @@
+---
+import { Image } from "astro:assets";
+import appStoreBadge from "@/assets/badges/app-store.png";
+import googlePlayBadge from "@/assets/badges/google-play.png";
+import appVideo from "@/assets/neura/app.mp4";
+import appPoster from "@/assets/neura/app-poster.webp";
+import cloudBank from "@/assets/neura/cloud-bank.webp";
+import cloudSmall from "@/assets/neura/cloud-small.webp";
+import cloudTrailing from "@/assets/neura/cloud-trailing.webp";
+import Logo from "@/assets/neura/logo.svg";
+import moon from "@/assets/neura/moon.webp";
+import Phone from "@/components/Phone.astro";
+import { neura } from "@/data/neura";
+
+const stores = [
+  { name: "the App Store", badge: appStoreBadge },
+  { name: "Google Play", badge: googlePlayBadge },
+];
+
+const bank = { src: cloudBank, alt: "", widths: [720, 1080, 1440], sizes: "90vw" };
+---
+
+<section id="neura" aria-labelledby="neura-title" class="relative isolate overflow-clip">
+  <div class="dawn relative z-10 text-dream-ink lg:min-h-[max(100svh,44rem)]">
+    <div
+      class="relative z-10 flex flex-col gap-10 px-gutter pt-16 lg:min-h-[inherit] lg:w-[54%] lg:justify-between lg:pt-20 lg:pb-[max(13vw,9rem)]"
+    >
+      <h2 id="neura-title">
+        <Logo
+          aria-hidden="true"
+          class="h-auto w-[min(68vw,22rem)] lg:w-[clamp(20rem,31vw,38rem)]"
+        />
+        <span class="sr-only">{neura.name}: </span>
+        <span class="mt-5 block text-xl font-medium md:text-2xl lg:mt-7">{neura.descriptor}</span>
+      </h2>
+
+      <div class="max-w-[36rem]">
+        <p class="text-3xl leading-tight font-semibold tracking-tight text-balance md:text-4xl">
+          {neura.headline}
+        </p>
+        <p class="mt-4 leading-relaxed text-pretty text-dream-soft md:text-lg">{neura.description}</p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-5">
+          {
+            stores.map(({ name, badge }) => (
+              <a
+                href={neura.storeLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-lg transition-transform duration-300 ease-settle hover:-translate-y-0.5"
+              >
+                <Image
+                  src={badge}
+                  alt={`Download ${neura.name} on ${name}`}
+                  width={152}
+                  height={44}
+                  densities={[1, 2, 3]}
+                />
+              </a>
+            ))
+          }
+          <a
+            href={neura.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link py-2 font-semibold"
+          >
+            Visit {neura.name}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <Image src={cloudTrailing} alt="" width={420} densities={[1, 2]} class="cloud trailing" />
+      <Phone class="hero-phone">
+        <video
+          poster={appPoster.src}
+          width={appPoster.width}
+          height={appPoster.height}
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="Recording a dream in Neura, then reading its analysis"
+        >
+          {/* No source matches when reduced motion is on, so the poster stays. */}
+          <source src={appVideo} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+        </video>
+      </Phone>
+      <Image src={cloudSmall} alt="" width={210} densities={[1, 2]} class="cloud small" />
+    </div>
+
+    <div class="horizon" aria-hidden="true">
+      <Image {...bank} class="cloud bank-back" />
+      <Image {...bank} class="cloud bank-front" />
+    </div>
+  </div>
+
+  <div class="night relative pb-16 lg:pb-24">
+    <div class="flex items-end justify-between gap-10 px-gutter">
+      <h3
+        class="max-w-[11em] text-[clamp(2.25rem,5.2vw,5.5rem)] leading-[1.05] font-semibold tracking-tight text-balance"
+      >
+        {neura.featuresTitle}
+      </h3>
+      <Image
+        src={moon}
+        alt=""
+        widths={[320, 480, 640]}
+        sizes="22vw"
+        class="moon hidden w-[22vw] max-w-sm md:block"
+      />
+    </div>
+
+    <ul class="features">
+      {
+        neura.features.map((feature, i) => (
+          <li style={`--i:${i}`}>
+            <Phone>
+              <Image
+                src={feature.screen}
+                alt={feature.alt}
+                widths={[300, 480, 600, 780]}
+                sizes="(min-width: 64rem) 20vw, 17rem"
+              />
+            </Phone>
+            <h4 class="mt-8 text-xl leading-snug font-semibold text-balance">{feature.title}</h4>
+            <p class="mt-2 leading-relaxed text-pretty text-dream-haze">{feature.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .dawn {
+    background: linear-gradient(#f4f1ff, #e7e1fd 45%, #cfccf9 80%, #b9b4f6);
+  }
+
+  .night {
+    padding-top: max(20vw, 11rem);
+    background: linear-gradient(#b9b4f6, #7871ed max(13vw, 7rem), #5b52d6 max(26vw, 16rem), #2a2363 55%, #15112f 82%, var(--color-ink));
+  }
+
+  /* The phone stands in the clouds that separate the day from the night. */
+  .scene {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    justify-content: center;
+    padding-top: 3.5rem;
+  }
+
+  .scene :global(.hero-phone) {
+    width: min(64vw, 20rem);
+    margin-bottom: -2rem;
+  }
+
+  .cloud {
+    position: absolute;
+    height: auto;
+  }
+
+  /* Behind the phone, so it never hides the screen. */
+  .trailing {
+    z-index: -1;
+    top: 1rem;
+    left: -8%;
+    width: 46%;
+    max-width: 22rem;
+  }
+
+  .small {
+    top: 34%;
+    right: -3%;
+    width: 30%;
+    max-width: 13rem;
+  }
+
+  .horizon {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  .bank-back {
+    bottom: -13vw;
+    left: -14vw;
+    width: 82vw;
+    max-width: none;
+  }
+
+  .bank-front {
+    right: -16vw;
+    bottom: -17vw;
+    width: 92vw;
+    max-width: none;
+    scale: -1 1;
+  }
+
+  .features {
+    display: flex;
+    gap: 1.75rem;
+    margin-top: 3.5rem;
+    padding-inline: var(--spacing-gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--spacing-gutter);
+    scrollbar-width: none;
+  }
+
+  .features li {
+    flex: none;
+    width: min(68vw, 17rem);
+    padding-bottom: 1rem;
+    scroll-snap-align: start;
+  }
+
+  @media (width >= 64rem) {
+    .scene {
+      position: absolute;
+      inset: 0 0 0 50%;
+      align-items: flex-end;
+      padding: 0;
+    }
+
+    .scene :global(.hero-phone) {
+      width: min(24vw, 38svh, 25rem);
+      min-width: 17rem;
+      margin-bottom: -1vw;
+    }
+
+    .trailing {
+      top: 16%;
+      left: 2%;
+    }
+
+    .small {
+      top: 44%;
+      right: 3%;
+    }
+
+    .bank-back {
+      bottom: -11vw;
+      left: -20vw;
+    }
+
+    .bank-front {
+      right: -18vw;
+      bottom: -12vw;
+      width: 86vw;
+    }
+
+    /* The phones step down, like falling asleep. */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3.4vw, 4rem);
+      margin-top: 5rem;
+      overflow: visible;
+    }
+
+    .features li {
+      width: auto;
+      padding: 0;
+      margin-top: calc(var(--i) * 3.5rem);
+    }
+
+    .moon {
+      margin-bottom: -5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .trailing,
+    .small,
+    .bank-back,
+    .bank-front {
+      animation: drift 34s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+    }
+
+    .small {
+      --drift: -2rem;
+      animation-duration: 27s;
+    }
+
+    .bank-back {
+      --drift: 3vw;
+      animation-duration: 46s;
+    }
+
+    .bank-front {
+      --drift: 3vw;
+      animation-duration: 38s;
+    }
+
+    .moon {
+      animation: float 9s ease-in-out infinite;
+    }
+  }
+
+  @keyframes drift {
+    to {
+      transform: translateX(var(--drift, 2.5rem));
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-3%) rotate(2deg);
+    }
+  }
+</style>

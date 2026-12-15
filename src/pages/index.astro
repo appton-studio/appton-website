@@ -1,0 +1,17 @@
+---
+import Contact from "@/components/Contact.astro";
+import Footer from "@/components/Footer.astro";
+import Hero from "@/components/Hero.astro";
+import Neura from "@/components/Neura.astro";
+import { homeSchema } from "@/data/schema";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout schema={await homeSchema()}>
+  <main>
+    <Hero />
+    <Neura />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

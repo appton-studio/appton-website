@@ -1,0 +1,47 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["phone", className]}>
+  <div class="body">
+    <div class="screen">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Sized by its width: every measure follows through container units. */
+  .phone {
+    container-type: inline-size;
+  }
+
+  .body {
+    padding: 3.4cqw;
+    border-radius: 17cqw;
+    background: #15112f;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.16),
+      0 2rem 4rem -1.2rem rgb(35 24 110 / 0.5),
+      0 0.8rem 2rem rgb(35 24 110 / 0.16);
+  }
+
+  .screen {
+    aspect-ratio: 600 / 1304;
+    overflow: hidden;
+    border-radius: 13.6cqw;
+    background: #f4f1ff;
+  }
+
+  .screen > :global(*) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+</style>
