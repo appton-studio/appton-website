@@ -20,4 +20,10 @@ export const site = {
     postalCode: "78702",
     country: "US",
   },
+  /** Our own Umami. It only counts visits on the listed domain, so not on localhost. */
+  umami: {
+    script: "https://stats.appton.io/script.js",
+    websiteId: "ea4bb19d-b473-4c1a-b232-46a70405fc33",
+    domain: "appton.io",
+  },
 };
