@@ -20,6 +20,7 @@ Requires Node 22.23.4 or later.
 - **Team:** `src/data/members.ts`, with photos in `src/assets/team/`. Each member gets a page at `/<slug>`, so that a search for their name can find Appton.
 - **Company details, tagline, search description and email:** `src/data/site.ts`.
 - **Structured data for search engines:** `src/data/schema.ts`. It reads the files above.
+- **Analytics:** visits are counted by our Umami at [stats.appton.io](https://stats.appton.io), set up under `umami` in `src/data/site.ts`. It only runs on `appton.io`, not on localhost.
 
 Images in `src/assets/` are resized and converted to WebP at build time, so add them at full size. Files in `public/` are served as they are.
 
